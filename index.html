@@ -611,7 +611,7 @@ function start(user){
 go();
 (async()=>{
   if(!window.supabase){gateShow('none','Fail supabase.js tidak dimuatkan.');$('#g-go').hidden=true;return}
-  if(!CFG.u||!CFG.k){gateShow('setup','Sambungkan app ini ke projek Supabase kau. Langkah ini sekali sahaja bagi setiap peranti.');return}
+  if(!CFG.u||!CFG.k){gateShow('setup','Sambungkan app ini ke projek Supabase kau. Langkah ini sekali sahaja bagi setiap peranti.');if(CFG.u){$('#g-url').value=CFG.u;$('#g-url').closest('label').hidden=true}return}
   try{SB=window.supabase.createClient(CFG.u,CFG.k,{auth:{persistSession:true,autoRefreshToken:true}})}catch(x){try{localStorage.removeItem('ejen_url');localStorage.removeItem('ejen_key')}catch{}gateShow('setup','URL atau key tidak sah. Masukkan semula.');return}
   const{data}=await SB.auth.getSession();
   if(data?.session)start(data.session.user);else gateShow('login','Log masuk untuk lihat order dan commission kau.');
