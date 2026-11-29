@@ -588,7 +588,7 @@ $('#gate-form').addEventListener('submit',async e=>{e.preventDefault();gErr.text
   const b=$('#g-go');b.disabled=true;const{data,error}=await SB.auth.signInWithPassword({email:$('#g-mail').value.trim(),password:$('#g-pass').value});b.disabled=false;
   if(error)return gErr.textContent=/confirm/i.test(error.message)?'E-mel belum disahkan. Semak inbox untuk link pengesahan.':'E-mel atau kata laluan salah.';start(data.user)});
 $('#g-signup').onclick=async()=>{gErr.textContent='';const email=$('#g-mail').value.trim(),password=$('#g-pass').value;if(!email||password.length<6)return gErr.textContent='Isi e-mel dan kata laluan (sekurang-kurangnya 6 aksara).';
-  const{data,error}=await SB.auth.signUp({email,password});if(error)return gErr.textContent=/registered|exists/i.test(error.message)?'E-mel ini dah berdaftar. Tekan Log masuk.':(/not allowed|disabled/i.test(error.message)?'Pendaftaran akaun baru ditutup.':'Tak dapat daftar: '+error.message);
+  const{data,error}=await SB.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)return gErr.textContent=/registered|exists/i.test(error.message)?'E-mel ini dah berdaftar. Tekan Log masuk.':(/not allowed|disabled/i.test(error.message)?'Pendaftaran akaun baru ditutup.':'Tak dapat daftar: '+error.message);
   if(data.session)start(data.user);else{$('#g-sub').textContent='Akaun dibuat. Semak e-mel dan tekan link pengesahan, kemudian log masuk di sini.'}};
 $('#b-out').onclick=async()=>{await SB.auth.signOut();location.reload()};
 
@@ -614,7 +614,8 @@ go();
   if(!CFG.u||!CFG.k){gateShow('setup','Sambungkan app ini ke projek Supabase kau. Langkah ini sekali sahaja bagi setiap peranti.');if(CFG.u){$('#g-url').value=CFG.u;$('#g-url').closest('label').hidden=true}return}
   try{SB=window.supabase.createClient(CFG.u,CFG.k,{auth:{persistSession:true,autoRefreshToken:true}})}catch(x){try{localStorage.removeItem('ejen_url');localStorage.removeItem('ejen_key')}catch{}gateShow('setup','URL atau key tidak sah. Masukkan semula.');return}
   const{data}=await SB.auth.getSession();
-  if(data?.session)start(data.session.user);else gateShow('login','Log masuk untuk lihat order dan commission kau.');
+  if(data?.session)start(data.session.user);else{gateShow('login','Log masuk untuk lihat order dan commission kau.');
+    const hp=new URLSearchParams(location.hash.slice(1));if(hp.get('error')){gErr.textContent=hp.get('error_code')==='otp_expired'?'Link pengesahan dah tamat tempoh atau dah digunakan. Cuba log masuk; jika gagal, daftar semula untuk dapat link baru.':'Pengesahan gagal: '+(hp.get('error_description')||hp.get('error'));history.replaceState(null,'',location.pathname)}}
   SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses)start(ses.user)});
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
