@@ -116,6 +116,10 @@ pre.cp{white-space:pre-wrap;background:var(--pn2);border:1px solid var(--ln);bor
 .gate .card{width:min(420px,100%)}
 .gate .logo{width:64px;height:64px;filter:drop-shadow(0 8px 20px rgba(0,180,216,.4))}
 .err{color:var(--rd);font-size:14px;min-height:1.4em}
+.sug{border:1px solid var(--cy);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,180,216,.45);margin-top:8px}
+.sug button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid var(--ln);min-height:52px;padding:9px 14px;white-space:normal;font-weight:500;background:#fff}
+.sug button:last-child{border-bottom:0}.sug button:hover,.sug button:focus-visible{background:#eefbfe;box-shadow:none}
+.sug b{font-weight:700}.sug small{display:block;color:var(--mu);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script src="supabase.js"></script>
 <script src="config.js"></script>
@@ -166,8 +170,8 @@ pre.cp{white-space:pre-wrap;background:var(--pn2);border:1px solid var(--ln);bor
         </div>
         <div class="card stk">
           <h3>Customer</h3>
-          <div class="f2"><label>Nama<input data-d="name" id="d-name" list="dl-name" autocomplete="off"></label><label>No. telefon<input data-d="phone" id="d-phone" inputmode="tel" list="dl-phone" autocomplete="off"></label></div>
-          <datalist id="dl-name"></datalist><datalist id="dl-phone"></datalist>
+          <div class="f2"><label>Nama<input data-d="name" id="d-name" autocomplete="off" placeholder="Taip nama atau no. telefon customer lama"></label><label>No. telefon<input data-d="phone" id="d-phone" inputmode="tel" autocomplete="off"></label></div>
+          <div id="sug" class="sug" hidden></div>
           <div id="cust-info" class="sm"></div>
           <label>Alamat<textarea data-d="address" id="d-address" rows="2"></textarea></label>
           <div class="f2"><label>Tarikh order<input type="date" data-d="date" id="d-date"></label><label>Nota (pilihan)<input data-d="notes" id="d-notes"></label></div>
@@ -412,7 +416,7 @@ function findCust(name,phone){const cs=custs(),w=waNum(phone);
   const n=String(name||'').trim().toLowerCase();if(n){const hit=cs.filter(c=>c.name.trim().toLowerCase()===n);if(hit.length===1)return hit[0]}
   return null}
 let lastLists='';
-function fillCustLists(){const cs=custs();const sig=cs.map(c=>c.key+c.name+c.phone).join('|');if(sig===lastLists)return;lastLists=sig;
+function fillCustLists(){return;const cs=custs();const sig=cs.map(c=>c.key+c.name+c.phone).join('|');if(sig===lastLists)return;lastLists=sig;
   $('#dl-name').innerHTML=cs.map(c=>`<option value="${esc(c.name)}">${esc(c.phone)}</option>`).join('');
   $('#dl-phone').innerHTML=cs.filter(c=>c.phone).map(c=>`<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('')}
 function autoCust(){const c=findCust(D.name,D.phone),el=$('#cust-info');if(!c){el.innerHTML='';return}
@@ -420,6 +424,11 @@ function autoCust(){const c=findCust(D.name,D.phone),el=$('#cust-info');if(!c){e
   const diff=c.address&&D.address.trim()&&D.address.trim()!==c.address;
   el.innerHTML=`<span class="chip done">Customer lama</span> <span class="mu">${c.count} order sebelum ini · ${RM(c.total)}${c.unpaid?` · <b style="color:var(--rd)">${c.unpaid} invois belum bayar</b>`:''}</span>${diff?` <button class="sm-b ghost" data-act="old-addr">Guna alamat lama</button>`:''}`;
   if(ch)sumDraft()}
+function showSug(q){const box=$('#sug');q=String(q||'').trim().toLowerCase();const qd=q.replace(/\D/g,'');
+  if(q.length<2||D.editId){box.hidden=true;return}
+  const cs=custs().filter(c=>c.name.toLowerCase().includes(q)||(qd.length>=3&&String(c.phone).replace(/\D/g,'').includes(qd))).sort((a,b)=>(b.last||'').localeCompare(a.last||'')).slice(0,6);
+  if(!cs.length||(cs.length===1&&cs[0].name.toLowerCase()===q&&D.phone)){box.hidden=true;return}
+  box.innerHTML=cs.map(c=>`<button type="button" data-act="pick-cust" data-k="${esc(c.key)}"><b>${esc(c.name)}</b> · ${esc(c.phone)}<small>${esc(c.address||'Tiada alamat')} · ${c.count} order</small></button>`).join('');box.hidden=false}
 function renderCusts(){const q=$('#cq').value.trim().toLowerCase();const cs=custs().filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>(b.last||'').localeCompare(a.last||''));
   $('#c-body').innerHTML=cs.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="mu sm">${esc(c.phone)}</div></td><td class="sm">${esc(c.address)}</td><td class="n">${c.count}</td><td class="n">${RM(c.total)}</td><td class="n" style="color:var(--tl)">${RM(c.profit)}</td><td>${esc(dmy(c.last))}${c.unpaid?` <span class="chip unpaid">${c.unpaid} belum bayar</span>`:''}</td><td><div class="tools"><button class="sm-b pri" data-act="c-new" data-k="${esc(c.key)}">Order baru</button>${waNum(c.phone)?`<a class="btn sm-b" href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></td></tr>`).join('');
   $('#c-empty').innerHTML=cs.length?'':`<div class="empty">${S.orders.length?'Tiada customer yang padan.':'Customer akan muncul di sini selepas order pertama disimpan.'}</div>`}
@@ -441,10 +450,10 @@ function drawDraft(){
 function sumDraft(){const c=calc(D);$('#s-u').textContent=RM(c.u);$('#s-a').textContent=RM(c.a);$('#s-p').textContent=RM(c.p);$('#s-p').style.color=c.p<0?'var(--rd)':''}
 $('#v-order-baru').addEventListener('input',e=>{const t=e.target;
   if(t.id==='paste'){D.raw=t.value;return}
-  if(t.dataset.d){D[t.dataset.d]=t.value;sumDraft();if((t.id==='d-phone'&&waNum(t.value).length>=10)||(t.id==='d-name'&&[...$('#dl-name').options].some(o=>o.value===t.value)))autoCust();return}
+  if(t.dataset.d){D[t.dataset.d]=t.value;sumDraft();if(t.id==='d-name'||t.id==='d-phone')showSug(t.value);if(t.id==='d-phone'&&waNum(t.value).length>=10)autoCust();return}
   const row=t.closest('.it');if(row&&t.dataset.f&&t.dataset.f!=='pid'){const it=D.items[+row.dataset.i];it[t.dataset.f]=t.value;row.querySelector('.lt').textContent=RM(num(it.qty)*num(it.userPrice));sumDraft()}});
 $('#v-order-baru').addEventListener('change',e=>{const t=e.target;if(t.id==='d-name'||t.id==='d-phone'){autoCust();return}if(t.dataset.f!=='pid')return;const it=D.items[+t.closest('.it').dataset.i];it.pid=t.value;const p=S.products.find(x=>x.id===t.value);if(p){it.name=p.name;it.userPrice=p.userPrice;it.agentPrice=p.agentPrice}drawDraft()});
-$('#b-clear').onclick=()=>{D=blank();drawDraft();$('#parse-msg').textContent='';$('#cust-info').innerHTML=''};
+$('#b-clear').onclick=()=>{D=blank();drawDraft();$('#parse-msg').textContent='';$('#cust-info').innerHTML='';$('#sug').hidden=true};
 
 function matchProduct(line){const l=line.toLowerCase();let best=null,bs=0;
   for(const p of S.products){const w=String(p.name).toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1);if(!w.length)continue;const s=w.filter(x=>l.includes(x)).length/w.length;if(s>bs){bs=s;best=p}}
@@ -527,6 +536,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
   if(a==='rm-item'){D.items.splice(+t.dataset.i,1);return drawDraft()}
   if(a==='rcpt'){e.preventDefault();return openReceipt(t.dataset.k)}
   if(a==='inv')return showInvoice(id);
+  if(a==='pick-cust'){const c=custs().find(x=>x.key===t.dataset.k);if(c){for(const k of['name','phone','address']){D[k]=c[k]||'';$('#d-'+k).value=D[k]}$('#sug').hidden=true;autoCust()}return}
   if(a==='old-addr'){const c=findCust(D.name,D.phone);if(c){D.address=c.address;$('#d-address').value=c.address;autoCust()}return}
   if(a==='c-new'){const c=custs().find(x=>x.key===t.dataset.k);if(!c)return;D=blank();D.name=c.name;D.phone=c.phone;D.address=c.address;location.hash='#order-baru';if(cur==='order-baru')drawDraft();setTimeout(autoCust,50);return}
   if(a==='paid')return paidModal(id);
