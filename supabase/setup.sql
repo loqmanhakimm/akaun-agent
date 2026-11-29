@@ -10,6 +10,10 @@ create table if not exists public.docs (
   primary key (user_id, col, id)
 );
 
+-- Benarkan app (pengguna log masuk) guna jadual ini melalui Data API
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.docs to authenticated;
+
 -- 2. Setiap pengguna hanya nampak data sendiri
 alter table public.docs enable row level security;
 drop policy if exists "docs milik sendiri" on public.docs;
