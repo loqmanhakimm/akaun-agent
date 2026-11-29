@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Akaun Ejen</title>
+<meta name="theme-color" content="#0e1530">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Akaun Ejen">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230e1530%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a7f9c%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22lh%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300e0ff%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300e0ff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22url%28%23lg%29%22/%3E%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2238.5%22%20height%3D%2238.5%22%20rx%3D%2210.3%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%221.5%22/%3E%3Cpath%20d%3D%22M9.5%2029.5%2020%2019%2030.5%2010.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%2210%22%20fill%3D%22url%28%23lh%29%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%2229.5%22%20r%3D%223.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2230.5%22%20cy%3D%2210.5%22%20r%3D%223.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%225.4%22%20fill%3D%22%2300e0ff%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2219%22%20r%3D%222.1%22%20fill%3D%22%230e1530%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical money desk for one agent, plain Malay, calm and precise
+   IDEA: a clean instrument panel — two ledgers (customer owes me / I owe company) read like gauges
+   PICTURE: live commission figure + 6-month glowing bars; on order screen the live money split
+   COLOUR and TYPE: cool white ground with dot grid, ink navy, electric cyan accent; red/amber/teal status; Sora + Red Hat Text
+   LAYOUT: sticky glass top bar with tabs, one working view at a time, stacks to one column under 760px */
+:root{color-scheme:light;--bg:#f3f6fb;--pn:#ffffff;--pn2:#f1f4fa;--ln:#e1e7f1;--ink:#0e1530;--mu:#66708c;--bl:#0e1530;--cy:#00b4d8;--tl:#0fae9c;--yl:#f0a020;--rd:#e5484d;--sh:0 1px 2px rgba(14,21,48,.05),0 10px 30px -12px rgba(14,21,48,.12)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(rgba(14,21,48,.07) 1px,transparent 1.2px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(26px,4vw,34px)}h2{font-size:21px}h3{font-size:16px}
+a{color:#0089a8}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px max(4vw,14px) 0;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.brand{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:19px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.brand .logo{width:32px;height:32px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,180,216,.35))}
+.brand b{font-weight:700;background:linear-gradient(90deg,#0089a8,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 100%}
+nav a{flex:none;padding:11px 14px;color:var(--mu);text-decoration:none;font-weight:700;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-color:var(--cy)}
+nav a .bd[hidden]{display:none}
+nav a .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--rd);color:#fff;font-size:12px;text-align:center}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 60px}
+.view>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(16px,2.4vw,24px);box-shadow:var(--sh)}
+.grid{display:grid;gap:16px}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.hero>.card:first-child{position:relative;overflow:hidden;background:linear-gradient(160deg,#ffffff 40%,#e8fafd)}
+.hero>.card:first-child::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(0,180,216,.25);box-shadow:0 0 0 24px rgba(0,180,216,.05),0 0 0 48px rgba(0,180,216,.03)}
+.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:clamp(40px,7vw,62px);line-height:1;letter-spacing:-.03em;margin:12px 0 8px;white-space:nowrap;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--ink),#0089a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;white-space:nowrap;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kp{position:relative}.kp::before{content:"";position:absolute;left:24px;top:0;width:36px;height:3px;border-radius:0 0 3px 3px;background:var(--c,var(--cy));box-shadow:0 2px 10px var(--c,var(--cy))}
+.bar{display:grid;grid-template-columns:42px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:9px 0}
+.bt{height:20px;background:var(--pn2);border-radius:10px;overflow:hidden}.bt i{display:block;height:100%;background:linear-gradient(90deg,var(--tl),var(--cy));border-radius:10px;min-width:3px;box-shadow:0 0 12px rgba(0,180,216,.45)}
+.bv{text-align:right;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.bl{color:var(--mu);font-size:14px}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--ln)}
+.acts li:first-child{border:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent)}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.unpaid{--c:var(--rd)}.owed{--c:#c97a00}.owed.dot{--c:var(--yl)}.done{--c:var(--tl)}
+button,.btn{font:700 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap;transition:border-color .15s,box-shadow .15s}
+button:hover,.btn:hover{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,180,216,.12)}
+.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pri:hover{box-shadow:0 6px 20px -6px rgba(0,180,216,.7);border-color:var(--ink)}
+.wa{background:#25d366;color:#06301a;border-color:#25d366}
+.ghost{background:transparent}
+.sm-b{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.dng{color:var(--rd)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mu);font-weight:500}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:16px "Red Hat Text",sans-serif;color:var(--ink);background:#fbfcfe;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cy);box-shadow:0 0 0 4px rgba(0,180,216,.14);background:#fff}
+textarea{resize:vertical}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stk>*+*{margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nb{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.sum{position:sticky;top:96px}
+.sum dl{margin:0}.sum dt{color:var(--mu);font-size:14px;margin-top:14px}.sum dd{margin:2px 0 0;font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum dd.pf{font-size:40px;color:var(--tl)}
+.it{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) 80px 110px 110px 92px 44px;gap:8px;align-items:end;padding:10px 0;border-top:1px solid var(--ln)}
+.it label{font-size:12px}.it .lt{text-align:right;font-weight:700;padding-bottom:11px;white-space:nowrap}
+.it button{padding:0;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mu);font-weight:500;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+tbody tr:hover td{background:#f8fbfe}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filt button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{padding:36px 10px;text-align:center;color:var(--mu)}
+.banner{background:#e9f9fc;border:1px solid rgba(0,180,216,.35);border-radius:12px;padding:12px 16px;margin-bottom:18px}
+.ov{position:fixed;inset:0;background:rgba(14,21,48,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:start center;overflow-y:auto;padding:4vh 12px;z-index:9}
+.ov[hidden]{display:none}
+.sheet{width:min(760px,100%);background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 30px 80px -20px rgba(14,21,48,.35)}
+.paper{background:#fff;color:#141a33;border:1px solid var(--ln);border-radius:12px;padding:clamp(16px,4vw,36px);font-size:14px;line-height:1.45;margin:16px 0}
+.paper h2{font-size:26px;color:#141a33}.paper table{font-size:14px}.paper th{color:#5b6280;border-color:#dde1ee}.paper td{border-color:#eef0f6}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.pay{background:#f1fbfd;border-left:3px solid var(--cy);padding:10px 14px;margin-top:16px;border-radius:4px}
+.tot td{border:0;padding:4px 10px}.tot .g td{font-weight:700;font-size:16px;border-top:2px solid #141a33;padding-top:8px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;z-index:10;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px -8px rgba(0,180,216,.6)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+pre.cp{white-space:pre-wrap;background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:14px;max-height:260px;overflow:auto}
+.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px}.ck input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--cy)}
+.sp{flex:1}
+@media(prefers-reduced-motion:reduce){#toast,button,.btn,input{transition:none}}
+@media(max-width:900px){.nb{grid-template-columns:minmax(0,1fr)}.sum{position:static}.it{grid-template-columns:repeat(3,minmax(0,1fr))}.it>select,.it>input{grid-column:1/-1}.it .lt{grid-column:1/3;text-align:left;padding:0}}
+@media(max-width:760px){.hero,.k3,.f3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.stack .tools{justify-content:flex-start}tbody tr:hover td{background:none}}
+.top{padding-top:max(14px,env(safe-area-inset-top))}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu)}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:var(--bg) radial-gradient(rgba(14,21,48,.07) 1px,transparent 1.2px) 0 0/22px 22px}
+.gate .card{width:min(420px,100%)}
+.gate .logo{width:64px;height:64px;filter:drop-shadow(0 8px 20px rgba(0,180,216,.4))}
+.err{color:var(--rd);font-size:14px;min-height:1.4em}
+</style>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1530"/><stop offset="1" stop-color="#0a7f9c"/></linearGradient><radialGradient id="lh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00e0ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e0ff" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="10.3" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/><path d="M9.5 29.5 20 19 30.5 10.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="19" r="10" fill="url(#lh)"/><circle cx="9.5" cy="29.5" r="3.1" fill="#fff"/><circle cx="30.5" cy="10.5" r="3.1" fill="#fff"/><circle cx="20" cy="19" r="5.4" fill="#00e0ff"/><circle cx="20" cy="19" r="2.1" fill="#0e1530"/></svg><span>Akaun <b>Ejen</b></span></div>
+  <div class="who" id="who" hidden><span id="who-mail"></span><button class="sm-b ghost" id="b-out">Log keluar</button></div>
+  <nav>
+    <a href="#papan">Papan utama</a>
+    <a href="#order-baru">+ Order baru</a>
+    <a href="#order">Order<span class="bd" id="bd-unpaid" hidden></span></a>
+    <a href="#bayar">Bayar company<span class="bd" id="bd-owed" hidden></span></a>
+    <a href="#customer">Customer</a>
+    <a href="#produk">Produk</a>
+    <a href="#tetapan">Tetapan</a>
+  </nav>
+</header>
+<main>
+  <div id="sys"></div>
+
+  <section class="view" id="v-papan">
+    <header><div><h1 id="hello">Commission bulan ini</h1><p class="mu sm" id="mon-label"></p></div><a class="btn pri" href="#order-baru">+ Order baru</a></header>
+    <div class="grid hero">
+      <div class="card">
+        <div class="mu">Untung kau bulan ini</div>
+        <div class="big" id="k-prof">RM0.00</div>
+        <div class="mu sm" id="k-prof-sub"></div>
+      </div>
+      <div class="card"><h3>Commission 6 bulan</h3><div id="bars"></div></div>
+    </div>
+    <div class="grid k3" style="margin-top:16px">
+      <div class="card kp" style="--c:var(--cy)"><div class="mu sm">Jualan bulan ini</div><div class="kv" id="k-sales">RM0.00</div><div class="mu sm" id="k-sales-n"></div></div>
+      <div class="card kp" style="--c:var(--rd)"><div class="mu sm">Belum dibayar customer</div><div class="kv" id="k-unpaid">RM0.00</div><div class="mu sm" id="k-unpaid-n"></div></div>
+      <div class="card kp" style="--c:var(--yl)"><div class="mu sm">Kau perlu bayar company</div><div class="kv" id="k-owed">RM0.00</div><div class="mu sm" id="k-owed-n"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Perlu tindakan</h2><ul class="acts" id="acts"></ul></div>
+  </section>
+
+  <section class="view" id="v-order-baru" hidden>
+    <header><div><h1 id="nb-title">Order baru</h1><p class="mu sm">Paste mesej order customer, semak, simpan. Invois terus keluar.</p></div></header>
+    <div class="grid nb">
+      <div class="stk">
+        <div class="card stk">
+          <label>Paste order<textarea id="paste" rows="6" placeholder="Contoh:&#10;Nama: Aisyah&#10;No: 012-345 6789&#10;Alamat: No 5, Jln Sultan, 20000 Kuala Terengganu&#10;2x Produk A"></textarea></label>
+          <div class="row"><button class="pri" id="b-ai" hidden>Baca dengan AI</button><button id="b-parse">Baca order</button><span class="mu sm" id="parse-msg"></span></div>
+        </div>
+        <div class="card stk">
+          <h3>Customer</h3>
+          <div class="f2"><label>Nama<input data-d="name" id="d-name" list="dl-name" autocomplete="off"></label><label>No. telefon<input data-d="phone" id="d-phone" inputmode="tel" list="dl-phone" autocomplete="off"></label></div>
+          <datalist id="dl-name"></datalist><datalist id="dl-phone"></datalist>
+          <div id="cust-info" class="sm"></div>
+          <label>Alamat<textarea data-d="address" id="d-address" rows="2"></textarea></label>
+          <div class="f2"><label>Tarikh order<input type="date" data-d="date" id="d-date"></label><label>Nota (pilihan)<input data-d="notes" id="d-notes"></label></div>
+        </div>
+        <div class="card">
+          <div class="row"><h3>Item</h3><span class="sp"></span><button class="sm-b" data-act="add-item">+ Tambah item</button></div>
+          <div id="items"></div>
+          <div class="f3" style="margin-top:14px">
+            <label>Caj pos kepada customer<input data-d="ship" id="d-ship" inputmode="decimal"></label>
+            <label>Kos pos dibayar ke company<input data-d="shipCost" id="d-shipCost" inputmode="decimal"></label>
+            <label>Diskaun kepada customer<input data-d="discount" id="d-discount" inputmode="decimal"></label>
+          </div>
+        </div>
+      </div>
+      <div class="card sum">
+        <h3>Pecahan duit</h3>
+        <dl>
+          <dt>Customer transfer kepada kau</dt><dd id="s-u">RM0.00</dd>
+          <dt>Kau transfer kepada company</dt><dd id="s-a">RM0.00</dd>
+          <dt>Untung kau</dt><dd class="pf" id="s-p">RM0.00</dd>
+        </dl>
+        <div class="row" style="margin-top:18px"><button class="pri" id="b-save">Simpan &amp; keluarkan invois</button><button class="ghost" id="b-clear">Kosongkan</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-order" hidden>
+    <header><div><h1>Semua order</h1><p class="mu sm">Tanda bayaran, keluarkan semula invois, hantar peringatan.</p></div><input id="q" placeholder="Cari nama, no. invois, telefon" style="max-width:320px"></header>
+    <div class="filt" id="filt"></div>
+    <div class="card"><table class="stack"><thead><tr><th>Invois</th><th>Tarikh</th><th>Customer</th><th class="n">Customer bayar</th><th class="n">Untung</th><th>Status</th><th></th></tr></thead><tbody id="o-body"></tbody></table><div id="o-empty"></div></div>
+  </section>
+
+  <section class="view" id="v-bayar" hidden>
+    <header><div><h1>Bayar kepada company</h1><p class="mu sm">Order yang customer dah bayar tapi kau belum transfer harga agent kepada company.</p></div></header>
+    <div class="grid nb">
+      <div class="card"><table class="stack"><thead><tr><th></th><th>Invois</th><th>Customer</th><th class="n">Harga agent</th><th class="n">Untung</th></tr></thead><tbody id="p-body"></tbody></table><div id="p-empty"></div></div>
+      <div class="card sum stk">
+        <h3>Rekod transfer</h3>
+        <dl><dt>Jumlah perlu transfer</dt><dd class="pf" id="p-tot" style="color:#c97a00">RM0.00</dd></dl>
+        <label>Tarikh transfer<input type="date" id="p-date"></label>
+        <label>No. rujukan / nota<input id="p-ref"></label>
+        <label>Resit transfer (pilihan)<input type="file" id="p-file" accept="image/*,application/pdf"></label>
+        <button class="pri" id="b-pay">Rekod bayaran</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Sejarah bayaran ke company</h2><table class="stack"><thead><tr><th>Tarikh</th><th>Order</th><th class="n">Jumlah</th><th>Rujukan</th><th></th></tr></thead><tbody id="h-body"></tbody></table><div id="h-empty"></div></div>
+  </section>
+
+  <section class="view" id="v-customer" hidden>
+    <header><div><h1>Customer</h1><p class="mu sm">Disimpan automatik dari setiap order. Order seterusnya akan isi sendiri butiran customer lama.</p></div><input id="cq" placeholder="Cari nama atau telefon" style="max-width:320px"></header>
+    <div class="card"><table class="stack"><thead><tr><th>Customer</th><th>Alamat terkini</th><th class="n">Order</th><th class="n">Jumlah beli</th><th class="n">Untung kau</th><th>Order terakhir</th><th></th></tr></thead><tbody id="c-body"></tbody></table><div id="c-empty"></div></div>
+  </section>
+
+  <section class="view" id="v-produk" hidden>
+    <header><div><h1>Produk &amp; harga</h1><p class="mu sm">Harga agent = harga kau beli dari company. Harga user = harga jual kepada customer.</p></div></header>
+    <div class="grid nb">
+      <div class="card"><table class="stack"><thead><tr><th>Produk</th><th class="n">Harga agent</th><th class="n">Harga user</th><th class="n">Untung / unit</th><th></th></tr></thead><tbody id="pr-body"></tbody></table><div id="pr-empty"></div></div>
+      <form class="card stk sum" id="pr-form">
+        <h3 id="pr-title">Tambah produk</h3>
+        <label>Nama produk<input id="pr-name" required></label>
+        <div class="f2"><label>Harga agent (RM)<input id="pr-agent" inputmode="decimal" required></label><label>Harga user (RM)<input id="pr-user" inputmode="decimal" required></label></div>
+        <div class="row"><button class="pri" type="submit">Simpan produk</button><button type="button" class="ghost" id="pr-cancel" hidden>Batal</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="v-tetapan" hidden>
+    <header><div><h1>Tetapan</h1><p class="mu sm">Maklumat ini keluar dalam invois.</p></div></header>
+    <form id="set-form" class="grid hero">
+      <div class="card stk">
+        <h3>Company bos (nama atas invois)</h3>
+        <label>Nama syarikat<input name="c_name"></label>
+        <label>No. pendaftaran syarikat<input name="c_reg"></label>
+        <label>Alamat syarikat<textarea name="c_addr" rows="3"></textarea></label>
+        <div class="f2"><label>Telefon<input name="c_phone"></label><label>E-mel<input name="c_email"></label></div>
+      </div>
+      <div class="card stk">
+        <h3>Ejen (customer bayar kepada kau)</h3>
+        <div class="f2"><label>Nama ejen<input name="a_name"></label><label>Telefon ejen<input name="a_phone"></label></div>
+        <div class="f2"><label>Bank<input name="a_bank" placeholder="Maybank"></label><label>No. akaun<input name="a_acc"></label></div>
+        <label>Nama pemegang akaun<input name="a_holder"></label>
+        <h3 style="margin-top:18px">Invois &amp; peringatan</h3>
+        <div class="f3"><label>Awalan no.<input name="prefix" placeholder="INV-"></label><label>No. seterusnya<input name="nextNo" inputmode="numeric"></label><label>Ingatkan selepas (hari)<input name="overdueDays" inputmode="numeric"></label></div>
+        <div class="f2"><label>Caj pos lalai<input name="shipDef" inputmode="decimal"></label><label>Kos pos lalai ke company<input name="shipCostDef" inputmode="decimal"></label></div>
+        <label>Nota bawah invois<textarea name="note" rows="2" placeholder="Sila hantar resit selepas pembayaran. Terima kasih!"></textarea></label>
+        <div class="row"><button class="pri" type="submit">Simpan tetapan</button></div>
+      </div>
+    </form>
+  </section>
+</main>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<div class="gate" id="gate">
+  <form class="card stk" id="gate-form">
+    <svg class="logo" id="g-logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1530"/><stop offset="1" stop-color="#0a7f9c"/></linearGradient><radialGradient id="lh2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00e0ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e0ff" stop-opacity="0"/></radialGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg2)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="10.3" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/><path d="M9.5 29.5 20 19 30.5 10.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="19" r="10" fill="url(#lh2)"/><circle cx="9.5" cy="29.5" r="3.1" fill="#fff"/><circle cx="30.5" cy="10.5" r="3.1" fill="#fff"/><circle cx="20" cy="19" r="5.4" fill="#00e0ff"/><circle cx="20" cy="19" r="2.1" fill="#0e1530"/></svg>
+    <h2 id="g-title">Akaun Ejen</h2>
+    <p class="mu sm" id="g-sub">Memuatkan...</p>
+    <div id="g-setup" hidden class="stk">
+      <label>Supabase Project URL<input id="g-url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
+      <label>Supabase anon / publishable key<input id="g-key" autocomplete="off"></label>
+    </div>
+    <div id="g-login" hidden class="stk">
+      <label>E-mel<input id="g-mail" type="email" autocomplete="email"></label>
+      <label>Kata laluan<input id="g-pass" type="password" autocomplete="current-password"></label>
+    </div>
+    <div class="err" id="g-err"></div>
+    <div class="row"><button class="pri" type="submit" id="g-go" hidden>Log masuk</button><button type="button" class="ghost" id="g-signup" hidden>Daftar akaun baru</button></div>
+  </form>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^\d.\-]/g,''));return isFinite(n)?n:0};
+const RM=n=>'RM'+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dmy=s=>s?s.split('-').reverse().join('/'):'';
+const daysSince=s=>s?Math.floor((Date.now()-new Date(s+'T00:00:00').getTime())/864e5):0;
+const MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const ST={unpaid:'Belum bayar',owed:'Perlu bayar company',done:'Selesai'};
+let db=null,assets=null,dl=null,ai=null;
+const S={set:{},products:[],orders:[],payouts:[]};
+const calc=o=>{let u=0,a=0;for(const i of o.items||[]){u+=num(i.qty)*num(i.userPrice);a+=num(i.qty)*num(i.agentPrice)}u+=num(o.ship)-num(o.discount);a+=num(o.shipCost);return{u,a,p:u-a}};
+const st=o=>o.remitId?'done':o.paid?'owed':'unpaid';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
+const fail=e=>{console.error(e);toast(e?.code==='quota_exceeded'?'Ruang simpanan penuh.':'Tak dapat simpan. Cuba lagi.')};
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
+const sysMsg=h=>{$('#sys').innerHTML=h?`<div class="banner">${h}</div>`:''};
+
+/* ---------- router ---------- */
+const VIEWS=['papan','order-baru','order','bayar','customer','produk','tetapan'];
+let cur='papan';
+function go(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='papan';cur=v;$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$$('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));if(v==='order-baru')drawDraft();render();scrollTo(0,0)}
+addEventListener('hashchange',go);
+
+/* ---------- modal ---------- */
+const ov=$('#ov'),sheet=$('#sheet');
+const openM=h=>{sheet.innerHTML=h;ov.hidden=false};
+const closeM=()=>{ov.hidden=true;sheet.innerHTML=''};
+ov.addEventListener('click',e=>{if(e.target===ov)closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeM()});
+
+/* ---------- render ---------- */
+function render(){
+  const un=S.orders.filter(o=>st(o)==='unpaid').length,ow=S.orders.filter(o=>st(o)==='owed').length;
+  $('#bd-unpaid').hidden=!un;$('#bd-unpaid').textContent=un;$('#bd-owed').hidden=!ow;$('#bd-owed').textContent=ow;$('#bd-owed').style.background='var(--yl)';
+  if(db&&!S.set.c_name&&cur!=='tetapan')sysMsg('Isi <a href="#tetapan">Tetapan</a> dahulu: nama company bos dan akaun bank kau, supaya invois lengkap.');
+  else if(db)sysMsg('');
+  if(cur==='papan')renderDash();
+  if(cur==='order')renderOrders();
+  if(cur==='bayar')renderPay();
+  if(cur==='produk')renderProducts();
+  if(cur==='customer')renderCusts();
+  fillCustLists();
+  if(cur==='tetapan')fillSettings();
+}
+
+function renderDash(){
+  const now=new Date(),m=today().slice(0,7);
+  $('#mon-label').textContent=MON[now.getMonth()]+' '+now.getFullYear();
+  let sales=0,sn=0,prof=0,pend=0,unpaid=0,uc=0,owed=0,oc=0;
+  for(const o of S.orders){const c=calc(o),s=st(o);
+    if((o.date||'').startsWith(m)){sales+=c.u;sn++;if(s==='unpaid')pend+=c.p;else prof+=c.p}
+    if(s==='unpaid'){unpaid+=c.u;uc++}if(s==='owed'){owed+=c.a;oc++}}
+  $('#k-prof').textContent=RM(prof);
+  $('#k-prof-sub').textContent=pend?`+ ${RM(pend)} lagi bila customer bayar order yang tertunggak`:'Dikira daripada order yang customer dah bayar';
+  $('#k-sales').textContent=RM(sales);$('#k-sales-n').textContent=sn+' order';
+  $('#k-unpaid').textContent=RM(unpaid);$('#k-unpaid-n').textContent=uc+' invois menunggu';
+  $('#k-owed').textContent=RM(owed);$('#k-owed-n').textContent=oc?oc+' order belum ditransfer':'Tiada hutang';
+  const ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push(ymd(d).slice(0,7))}
+  const vals=ms.map(mm=>S.orders.filter(o=>st(o)!=='unpaid'&&(o.date||'').startsWith(mm)).reduce((s,o)=>s+calc(o).p,0));
+  const mx=Math.max(1,...vals);
+  $('#bars').innerHTML=ms.map((mm,i)=>`<div class="bar"><span class="bl">${MON[+mm.slice(5)-1]}</span><span class="bt"><i style="width:${(vals[i]/mx*100).toFixed(1)}%"></i></span><span class="bv">${RM(vals[i])}</span></div>`).join('');
+  const od=num(S.set.overdueDays)||3,acts=[];
+  if(oc)acts.push(`<li><span><span class="dot owed"></span><b>${RM(owed)}</b> perlu ditransfer kepada company (${oc} order)</span><a class="btn sm-b pri" href="#bayar">Bayar company</a></li>`);
+  for(const o of S.orders.filter(o=>st(o)==='unpaid').sort((a,b)=>(a.date||'').localeCompare(b.date||''))){
+    const d=daysSince(o.date);if(d<od)continue;
+    acts.push(`<li><span><span class="dot unpaid"></span><b>${esc(o.no)}</b> · ${esc(o.name)} · ${RM(calc(o).u)} <span class="mu">— ${d} hari belum bayar</span></span><span class="tools">${remindBtn(o)}<button class="sm-b" data-act="paid" data-id="${esc(o.id)}">Dah bayar</button></span></li>`)}
+  const fresh=S.orders.filter(o=>st(o)==='unpaid'&&daysSince(o.date)<od).length;
+  if(fresh)acts.push(`<li><span class="mu"><span class="dot" style="--c:var(--mu)"></span>${fresh} invois baru masih dalam tempoh ${od} hari</span><a class="btn sm-b ghost" href="#order">Lihat</a></li>`);
+  $('#acts').innerHTML=acts.join('')||`<li class="empty">Semua beres. Tiada invois tertunggak, tiada hutang kepada company.</li>`;
+}
+const waLink=o=>`https://wa.me/${waNum(o.phone)}?text=${encodeURIComponent(invText(o))}`;
+const remindBtn=o=>{const w=waNum(o.phone);if(!w)return'';const t=`Salam ${o.name||''}, ini peringatan mesra untuk invois ${o.no} berjumlah ${RM(calc(o).u)}. Boleh transfer ke ${S.set.a_bank||''} ${S.set.a_acc||''} (${S.set.a_holder||S.set.a_name||''}) dan hantar resit ya. Terima kasih!`;return`<a class="btn sm-b" href="https://wa.me/${w}?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Ingatkan (WhatsApp)</a>`};
+
+let filt='all';
+function renderOrders(){
+  const n={all:S.orders.length,unpaid:0,owed:0,done:0};S.orders.forEach(o=>n[st(o)]++);
+  $('#filt').innerHTML=[['all','Semua'],['unpaid',ST.unpaid],['owed',ST.owed],['done',ST.done]].map(([k,l])=>`<button class="sm-b ${filt===k?'on':''}" data-act="filt" data-k="${k}">${l} (${n[k]})</button>`).join('');
+  const q=$('#q').value.trim().toLowerCase();
+  const rows=S.orders.filter(o=>(filt==='all'||st(o)===filt)&&(!q||[o.no,o.name,o.phone].join(' ').toLowerCase().includes(q)));
+  $('#o-body').innerHTML=rows.map(o=>{const c=calc(o),s=st(o);
+    return`<tr><td><b>${esc(o.no)}</b></td><td>${esc(dmy(o.date))}</td><td>${esc(o.name)}<div class="mu sm">${esc(o.phone)}</div></td><td class="n">${RM(c.u)}</td><td class="n" style="color:var(--tl)">${RM(c.p)}</td><td><span class="chip ${s}">${ST[s]}</span>${o.paid?.receiptId?` <a class="sm" href="#" data-act="rcpt" data-k="${esc(o.paid.receiptId)}">resit</a>`:''}</td>
+    <td><div class="tools"><button class="sm-b" data-act="inv" data-id="${esc(o.id)}">Invois</button>${s==='unpaid'?`<a class="btn sm-b wa" href="${waLink(o)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${s==='unpaid'?`<button class="sm-b" data-act="paid" data-id="${esc(o.id)}">Dah bayar</button>`:''}${s==='owed'?`<button class="sm-b ghost" data-act="unpaid" data-id="${esc(o.id)}">Batal bayar</button>`:''}${s!=='done'?`<button class="sm-b ghost" data-act="edit" data-id="${esc(o.id)}">Ubah</button><button class="sm-b ghost dng" data-act="del" data-id="${esc(o.id)}">Padam</button>`:''}</div></td></tr>`}).join('');
+  $('#o-empty').innerHTML=rows.length?'':`<div class="empty">${S.orders.length?'Tiada order yang padan.':'Belum ada order. <a href="#order-baru">Masukkan order pertama</a>.'}</div>`;
+}
+$('#q').addEventListener('input',renderOrders);
+
+const sel=new Set();let selInit=false;
+function renderPay(){
+  const owed=S.orders.filter(o=>st(o)==='owed');
+  if(!selInit){owed.forEach(o=>sel.add(o.id));selInit=true}
+  for(const id of [...sel])if(!owed.some(o=>o.id===id))sel.delete(id);
+  $('#p-body').innerHTML=owed.map(o=>{const c=calc(o);return`<tr><td><label class="ck"><input type="checkbox" data-act="sel" data-id="${esc(o.id)}" ${sel.has(o.id)?'checked':''}> Pilih</label></td><td><b>${esc(o.no)}</b><div class="mu sm">${esc(dmy(o.paid?.date))}</div></td><td>${esc(o.name)}</td><td class="n">${RM(c.a)}</td><td class="n" style="color:var(--tl)">${RM(c.p)}</td></tr>`}).join('');
+  $('#p-empty').innerHTML=owed.length?'':'<div class="empty">Tiada hutang kepada company. Order akan muncul di sini bila customer dah bayar.</div>';
+  const tot=owed.filter(o=>sel.has(o.id)).reduce((s,o)=>s+calc(o).a,0);
+  $('#p-tot').textContent=RM(tot);$('#b-pay').disabled=!sel.size;
+  if(!$('#p-date').value)$('#p-date').value=today();
+  $('#h-body').innerHTML=S.payouts.map(p=>`<tr><td>${esc(dmy(p.date))}</td><td>${(p.orderNos||[]).map(esc).join(', ')}</td><td class="n"><b>${RM(num(p.amount))}</b></td><td>${esc(p.ref)}${p.receiptId?` · <a href="#" data-act="rcpt" data-k="${esc(p.receiptId)}">resit</a>`:''}</td><td><div class="tools"><button class="sm-b" data-act="stmt" data-id="${esc(p.id)}">Penyata untuk bos</button><button class="sm-b ghost dng" data-act="undo-pay" data-id="${esc(p.id)}">Batal</button></div></td></tr>`).join('');
+  $('#h-empty').innerHTML=S.payouts.length?'':'<div class="empty">Belum ada rekod transfer.</div>';
+}
+
+let prEdit=null;
+function renderProducts(){
+  $('#pr-body').innerHTML=S.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${RM(num(p.agentPrice))}</td><td class="n">${RM(num(p.userPrice))}</td><td class="n" style="color:var(--tl)">${RM(num(p.userPrice)-num(p.agentPrice))}</td><td><div class="tools"><button class="sm-b ghost" data-act="pr-edit" data-id="${esc(p.id)}">Ubah</button><button class="sm-b ghost dng" data-act="pr-del" data-id="${esc(p.id)}">Padam</button></div></td></tr>`).join('');
+  $('#pr-empty').innerHTML=S.products.length?'':'<div class="empty">Belum ada produk. Tambah produk dengan harga agent dan harga user di sebelah.</div>';
+}
+$('#pr-form').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;
+  const d={name:$('#pr-name').value.trim(),agentPrice:num($('#pr-agent').value),userPrice:num($('#pr-user').value)};if(!d.name)return;
+  try{await (prEdit?db.doc('products/'+prEdit):db.collection('products').doc()).set(d);toast('Produk disimpan');prReset()}catch(x){fail(x)}});
+const prReset=()=>{prEdit=null;$('#pr-form').reset();$('#pr-title').textContent='Tambah produk';$('#pr-cancel').hidden=true};
+$('#pr-cancel').onclick=prReset;
+
+let setFilled=false;
+function fillSettings(){if(setFilled||document.activeElement?.closest('#set-form'))return;const f=$('#set-form');for(const el of f.elements)if(el.name)el.value=S.set[el.name]??'';setFilled=true}
+$('#set-form').addEventListener('input',()=>{setFilled=true});
+$('#set-form').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const d={...S.set};for(const el of e.target.elements)if(el.name)d[el.name]=el.value.trim();
+  d.nextNo=Math.max(1,Math.floor(num(d.nextNo))||1);d.overdueDays=Math.max(1,Math.floor(num(d.overdueDays))||3);
+  try{await db.doc('settings/main').set(d);toast('Tetapan disimpan')}catch(x){fail(x)}});
+
+/* ---------- customers (derived from orders) ---------- */
+const ckey=(phone,name)=>waNum(phone)||('n:'+String(name||'').trim().toLowerCase());
+function custs(){const m=new Map();
+  for(const o of [...S.orders].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0))){const k=ckey(o.phone,o.name);if(k==='n:')continue;const c=calc(o);
+    let x=m.get(k);if(!x){x={key:k,name:o.name||'',phone:o.phone||'',address:o.address||'',count:0,total:0,profit:0,last:o.date,unpaid:0};m.set(k,x)}
+    if(!x.address&&o.address)x.address=o.address;x.count++;x.total+=c.u;x.profit+=c.p;if(st(o)==='unpaid')x.unpaid++}
+  return[...m.values()]}
+function findCust(name,phone){const cs=custs(),w=waNum(phone);
+  if(w&&w.length>=9){const c=cs.find(c=>waNum(c.phone)===w);if(c)return c}
+  const n=String(name||'').trim().toLowerCase();if(n){const hit=cs.filter(c=>c.name.trim().toLowerCase()===n);if(hit.length===1)return hit[0]}
+  return null}
+let lastLists='';
+function fillCustLists(){const cs=custs();const sig=cs.map(c=>c.key+c.name+c.phone).join('|');if(sig===lastLists)return;lastLists=sig;
+  $('#dl-name').innerHTML=cs.map(c=>`<option value="${esc(c.name)}">${esc(c.phone)}</option>`).join('');
+  $('#dl-phone').innerHTML=cs.filter(c=>c.phone).map(c=>`<option value="${esc(c.phone)}">${esc(c.name)}</option>`).join('')}
+function autoCust(){const c=findCust(D.name,D.phone),el=$('#cust-info');if(!c){el.innerHTML='';return}
+  let ch=false;for(const k of['name','phone','address'])if(!String(D[k]||'').trim()&&c[k]){D[k]=c[k];$('#d-'+k).value=c[k];ch=true}
+  const diff=c.address&&D.address.trim()&&D.address.trim()!==c.address;
+  el.innerHTML=`<span class="chip done">Customer lama</span> <span class="mu">${c.count} order sebelum ini · ${RM(c.total)}${c.unpaid?` · <b style="color:var(--rd)">${c.unpaid} invois belum bayar</b>`:''}</span>${diff?` <button class="sm-b ghost" data-act="old-addr">Guna alamat lama</button>`:''}`;
+  if(ch)sumDraft()}
+function renderCusts(){const q=$('#cq').value.trim().toLowerCase();const cs=custs().filter(c=>!q||(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>(b.last||'').localeCompare(a.last||''));
+  $('#c-body').innerHTML=cs.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="mu sm">${esc(c.phone)}</div></td><td class="sm">${esc(c.address)}</td><td class="n">${c.count}</td><td class="n">${RM(c.total)}</td><td class="n" style="color:var(--tl)">${RM(c.profit)}</td><td>${esc(dmy(c.last))}${c.unpaid?` <span class="chip unpaid">${c.unpaid} belum bayar</span>`:''}</td><td><div class="tools"><button class="sm-b pri" data-act="c-new" data-k="${esc(c.key)}">Order baru</button>${waNum(c.phone)?`<a class="btn sm-b" href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></td></tr>`).join('');
+  $('#c-empty').innerHTML=cs.length?'':`<div class="empty">${S.orders.length?'Tiada customer yang padan.':'Customer akan muncul di sini selepas order pertama disimpan.'}</div>`}
+$('#cq').addEventListener('input',renderCusts);
+
+/* ---------- draft order ---------- */
+const blank=()=>({name:'',phone:'',address:'',date:today(),notes:'',raw:'',ship:S.set.shipDef||'',shipCost:S.set.shipCostDef||'',discount:'',items:[newItem()]});
+const newItem=()=>({pid:'',name:'',qty:1,userPrice:'',agentPrice:''});
+let D=null;
+function drawDraft(){
+  if(!D)D=blank();
+  $('#nb-title').textContent=D.editId?'Ubah order '+(D.no||''):'Order baru';
+  for(const k of['name','phone','address','date','notes','ship','shipCost','discount'])$('#d-'+k).value=D[k]??'';
+  $('#paste').value=D.raw||'';
+  const opts=p=>`<option value="">Pilih produk</option>${S.products.map(x=>`<option value="${esc(x.id)}" ${x.id===p?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="_" ${p==='_'?'selected':''}>Lain-lain (taip sendiri)</option>`;
+  $('#items').innerHTML=D.items.map((it,i)=>`<div class="it" data-i="${i}"><select data-f="pid" aria-label="Produk">${opts(it.pid)}</select><input data-f="name" placeholder="Nama item" value="${esc(it.name)}" aria-label="Nama item"><label>Kuantiti<input data-f="qty" inputmode="numeric" value="${esc(it.qty)}"></label><label>Harga user<input data-f="userPrice" inputmode="decimal" value="${esc(it.userPrice)}"></label><label>Harga agent<input data-f="agentPrice" inputmode="decimal" value="${esc(it.agentPrice)}"></label><span class="lt">${RM(num(it.qty)*num(it.userPrice))}</span><button data-act="rm-item" data-i="${i}" aria-label="Buang item">×</button></div>`).join('')||'<div class="empty">Tiada item.</div>';
+  sumDraft();
+}
+function sumDraft(){const c=calc(D);$('#s-u').textContent=RM(c.u);$('#s-a').textContent=RM(c.a);$('#s-p').textContent=RM(c.p);$('#s-p').style.color=c.p<0?'var(--rd)':''}
+$('#v-order-baru').addEventListener('input',e=>{const t=e.target;
+  if(t.id==='paste'){D.raw=t.value;return}
+  if(t.dataset.d){D[t.dataset.d]=t.value;sumDraft();if((t.id==='d-phone'&&waNum(t.value).length>=10)||(t.id==='d-name'&&[...$('#dl-name').options].some(o=>o.value===t.value)))autoCust();return}
+  const row=t.closest('.it');if(row&&t.dataset.f&&t.dataset.f!=='pid'){const it=D.items[+row.dataset.i];it[t.dataset.f]=t.value;row.querySelector('.lt').textContent=RM(num(it.qty)*num(it.userPrice));sumDraft()}});
+$('#v-order-baru').addEventListener('change',e=>{const t=e.target;if(t.id==='d-name'||t.id==='d-phone'){autoCust();return}if(t.dataset.f!=='pid')return;const it=D.items[+t.closest('.it').dataset.i];it.pid=t.value;const p=S.products.find(x=>x.id===t.value);if(p){it.name=p.name;it.userPrice=p.userPrice;it.agentPrice=p.agentPrice}drawDraft()});
+$('#b-clear').onclick=()=>{D=blank();drawDraft();$('#parse-msg').textContent='';$('#cust-info').innerHTML=''};
+
+function matchProduct(line){const l=line.toLowerCase();let best=null,bs=0;
+  for(const p of S.products){const w=String(p.name).toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>1);if(!w.length)continue;const s=w.filter(x=>l.includes(x)).length/w.length;if(s>bs){bs=s;best=p}}
+  return bs>=.5?best:null}
+function parseText(txt){
+  const r={name:'',phone:'',address:'',items:[]};let inAddr=false;
+  const KEY=/^\s*(nama|name|tel|telefon|phone|no\.?\s*(tel|hp|phone|telefon)?|hp|alamat|address|poskod)\s*[:=\-]/i;
+  for(let line of txt.split(/\r?\n/)){line=line.replace(/[*_~]/g,'').trim();if(!line){inAddr=false;continue}
+    let m;
+    if(m=line.match(/^(nama|name)\s*[:=\-]\s*(.+)/i)){r.name=m[2].trim();inAddr=false;continue}
+    if(m=line.match(/^(alamat|address)\s*[:=\-]\s*(.*)/i)){r.address=m[2].trim();inAddr=true;continue}
+    if(/^(tel|telefon|phone|no|hp)/i.test(line)&&(m=line.match(/(\+?6?0\d[\d\s\-]{7,12}\d)/))){r.phone=m[1].replace(/[\s\-]/g,'');inAddr=false;continue}
+    const p=matchProduct(line);
+    if(p){const q=(line.match(/(\d+)\s*(x|pcs|pc|unit|kotak|box|botol|btl|pek)\b/i)||line.match(/\bx\s*(\d+)/i)||line.match(/^(\d+)\b/)||[])[1];r.items.push({pid:p.id,name:p.name,qty:q?+q:1,userPrice:p.userPrice,agentPrice:p.agentPrice});inAddr=false;continue}
+    if(!r.phone&&(m=line.match(/(\+?6?01\d[\d\s\-]{6,10}\d)/))){r.phone=m[1].replace(/[\s\-]/g,'');continue}
+    if(inAddr&&!KEY.test(line)){r.address+=(r.address?', ':'')+line;continue}
+    if(!r.name&&!/\d/.test(line)&&line.split(' ').length<=5)r.name=line;
+  }
+  return r}
+function applyParsed(r){
+  for(const k of['name','phone','address'])if(r[k])D[k]=String(r[k]);
+  if(r.notes)D.notes=String(r.notes);
+  if(r.items?.length){D.items=r.items;if(!num(D.ship)&&S.set.shipDef)D.ship=S.set.shipDef;if(!num(D.shipCost)&&S.set.shipCostDef)D.shipCost=S.set.shipCostDef}
+  drawDraft();autoCust()}
+$('#b-parse').onclick=()=>{D.raw=$('#paste').value;const r=parseText(D.raw);applyParsed(r);$('#parse-msg').textContent=r.items.length?`${r.items.length} item dikenal pasti. Semak di bawah.`:(S.products.length?'Item tak dikenal pasti, pilih manual.':'Tambah produk dahulu supaya item dikenal pasti.')};
+$('#b-ai').onclick=async()=>{if(!ai)return;D.raw=$('#paste').value;if(!D.raw.trim())return;const b=$('#b-ai');b.disabled=true;$('#parse-msg').textContent='AI sedang membaca...';
+  const prompt=`Baca mesej order pelanggan ini (WhatsApp, Bahasa Melayu atau Inggeris) dan keluarkan data.\nSenarai produk (id | nama | harga user):\n${S.products.map(p=>`${p.id} | ${p.name} | ${p.userPrice}`).join('\n')||'(tiada)'}\n\nBalas dengan JSON sahaja: {"name":string,"phone":string,"address":string,"notes":string,"items":[{"productId":string|null,"name":string,"qty":number,"price":number|null}]}. productId mesti diambil dari senarai jika item padan, jika tidak null. price hanya jika mesej nyatakan harga khas, jika tidak null. Gabungkan alamat penuh dalam satu baris.\n\nMesej:\n${D.raw.slice(0,6000)}`;
+  try{const j=await ai.json(prompt,{modelTier:'quick'});const items=(Array.isArray(j?.items)?j.items:[]).map(x=>{const p=S.products.find(p=>p.id===String(x?.productId));return{pid:p?p.id:'_',name:p?p.name:String(x?.name||''),qty:Math.max(1,Math.round(num(x?.qty))||1),userPrice:x?.price!=null&&num(x.price)?num(x.price):(p?p.userPrice:''),agentPrice:p?p.agentPrice:''}});
+    applyParsed({name:j?.name,phone:j?.phone,address:j?.address,notes:j?.notes,items});$('#parse-msg').textContent=`Siap. ${items.length} item. Semak sebelum simpan.`}
+  catch(e){$('#parse-msg').textContent=e?.code==='not_granted'?'AI tidak dibenarkan. Guna "Baca order".':'AI gagal membaca. Guna "Baca order" atau isi manual.';if(e?.code==='not_granted'||e?.code==='sampling_disabled')b.hidden=true}
+  finally{b.disabled=false}};
+$('#b-save').onclick=async()=>{if(!db)return toast('Data belum bersambung.');
+  const items=D.items.filter(i=>String(i.name).trim()&&num(i.qty)>0).map(i=>({pid:i.pid||'',name:String(i.name).trim(),qty:num(i.qty),userPrice:num(i.userPrice),agentPrice:num(i.agentPrice)}));
+  if(!D.name.trim())return toast('Isi nama customer.');if(!items.length)return toast('Tambah sekurang-kurangnya satu item.');
+  const b=$('#b-save');b.disabled=true;
+  const body={name:D.name.trim(),phone:D.phone.trim(),address:D.address.trim(),date:D.date||today(),notes:D.notes.trim(),raw:D.raw||'',items,ship:num(D.ship),shipCost:num(D.shipCost),discount:num(D.discount)};
+  try{let id=D.editId;
+    if(id){await db.doc('orders/'+id).update(body)}
+    else{const n=Math.max(1,Math.floor(num(S.set.nextNo))||1);body.no=(S.set.prefix||'INV-')+String(n).padStart(4,'0');body.createdAt=Date.now();
+      await db.doc('settings/main').set({...S.set,nextNo:n+1});const ref=db.collection('orders').doc();id=ref.id;await ref.set(body)}
+    D=blank();drawDraft();$('#parse-msg').textContent='';$('#cust-info').innerHTML='';toast('Order disimpan');location.hash='#order';setTimeout(()=>showInvoice(id),300)}
+  catch(x){fail(x)}finally{b.disabled=false}};
+
+/* ---------- invoice ---------- */
+function invText(o){const s=S.set,c=calc(o);
+  return[`*INVOIS ${o.no}*`,s.c_name||'',`Tarikh: ${dmy(o.date)}`,`Kepada: ${o.name}`,'',...o.items.map(i=>`${i.qty} x ${i.name} @ ${RM(num(i.userPrice))} = ${RM(num(i.qty)*num(i.userPrice))}`),num(o.ship)?`Pos: ${RM(num(o.ship))}`:'',num(o.discount)?`Diskaun: -${RM(num(o.discount))}`:'',`*Jumlah: ${RM(c.u)}*`,'','Sila bayar kepada:',`${s.a_bank||''} ${s.a_acc||''}`.trim(),s.a_holder||s.a_name||'',s.note||'Sila hantar resit selepas pembayaran. Terima kasih!'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n')}
+function showInvoice(id){const o=S.orders.find(x=>x.id===id);if(!o)return;const s=S.set,c=calc(o),w=waNum(o.phone);
+  openM(`<div class="row"><h2>Invois ${esc(o.no)}</h2><span class="sp"></span><span class="chip ${st(o)}">${ST[st(o)]}</span></div>
+  <div class="paper"><div class="ph"><div><h3 style="font-size:19px">${esc(s.c_name||'Nama company (isi di Tetapan)')}</h3><div style="color:#5b6280">${s.c_reg?'No. Syarikat: '+esc(s.c_reg)+'<br>':''}${esc(s.c_addr).replace(/\n/g,'<br>')}${s.c_phone||s.c_email?'<br>'+esc([s.c_phone,s.c_email].filter(Boolean).join(' · ')):''}</div></div><div style="text-align:right"><h2>INVOIS</h2><div>No: <b>${esc(o.no)}</b><br>Tarikh: ${esc(dmy(o.date))}</div></div></div>
+  <div style="margin-top:18px"><div style="color:#5b6280;font-size:12px">KEPADA</div><b>${esc(o.name)}</b><br>${esc(o.phone)}${o.address?'<br>'+esc(o.address):''}</div>
+  <table style="margin-top:16px"><thead><tr><th>Item</th><th class="n">Kuantiti</th><th class="n">Harga</th><th class="n">Jumlah</th></tr></thead><tbody>${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td class="n">${esc(i.qty)}</td><td class="n">${RM(num(i.userPrice))}</td><td class="n">${RM(num(i.qty)*num(i.userPrice))}</td></tr>`).join('')}</tbody></table>
+  <table class="tot" style="width:auto;margin-left:auto;margin-top:8px">${num(o.ship)?`<tr><td>Pos</td><td class="n">${RM(num(o.ship))}</td></tr>`:''}${num(o.discount)?`<tr><td>Diskaun</td><td class="n">-${RM(num(o.discount))}</td></tr>`:''}<tr class="g"><td>Jumlah perlu dibayar</td><td class="n">${RM(c.u)}</td></tr></table>
+  <div class="pay"><b>Cara bayaran</b><br>Sila transfer kepada ejen: ${esc(s.a_bank||'')} ${esc(s.a_acc||'')}<br>Nama akaun: ${esc(s.a_holder||s.a_name||'')}${s.a_phone?'<br>Hantar resit kepada: '+esc(s.a_phone):''}</div>
+  ${s.note?`<p style="color:#5b6280;margin:14px 0 0">${esc(s.note)}</p>`:''}</div>
+  <p class="mu sm">Untung kau dari order ini: <b style="color:var(--tl)">${RM(c.p)}</b> · Bayar company: ${RM(c.a)}</p>
+  <div class="row"><a class="btn wa" href="${waLink(o)}" target="_blank" rel="noopener">Hantar WhatsApp${w?' ke '+esc(o.phone):''}</a><button data-act="copy-inv" data-id="${esc(o.id)}">Salin teks</button><span class="sp"></span><button class="ghost" data-act="close">Tutup</button></div>
+  ${w?'':'<p class="mu sm">Tiada no. telefon: WhatsApp akan minta kau pilih kontak.</p>'}<pre class="cp" id="cp-fb" hidden></pre>`)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Disalin')}catch{const p=$('#cp-fb');if(p){p.hidden=false;p.textContent=t;toast('Pilih teks di bawah untuk salin')}}}
+
+/* ---------- paid / payout / misc ---------- */
+async function upload(f){if(!f)return null;if(!assets){toast('Muat naik resit tidak tersedia');return null}const r=await assets.upload(f);return r.id}
+function paidModal(id){const o=S.orders.find(x=>x.id===id);if(!o)return;
+  openM(`<h2>Tanda ${esc(o.no)} dah dibayar</h2><p class="mu">${esc(o.name)} · ${RM(calc(o).u)}</p><div class="stk"><div class="f2"><label>Tarikh terima<input type="date" id="m-date" value="${today()}"></label><label>Jumlah diterima (RM)<input id="m-amt" inputmode="decimal" value="${calc(o).u.toFixed(2)}"></label></div>${assets?'<label>Resit customer (pilihan)<input type="file" id="m-file" accept="image/*,application/pdf"></label>':''}<div class="row"><button class="pri" data-act="paid-ok" data-id="${esc(o.id)}">Simpan</button><button class="ghost" data-act="close">Batal</button></div></div>`)}
+function confirmM(title,body,act,id){openM(`<h2>${title}</h2><p class="mu">${body}</p><div class="row"><button class="pri" data-act="${act}" data-id="${esc(id)}">Ya, teruskan</button><button class="ghost" data-act="close">Batal</button></div>`)}
+function stmt(p){return[`*Penyata bayaran ejen*`,`Ejen: ${S.set.a_name||''}`,`Tarikh transfer: ${dmy(p.date)}`,'',...(p.lines||[]).map(l=>`${l.no} · ${l.name} — ${RM(num(l.amount))}`),'',`*Jumlah: ${RM(num(p.amount))}*`,p.ref?`Rujukan: ${p.ref}`:''].filter(Boolean).join('\n')}
+
+$('#b-pay').onclick=async()=>{if(!db||!sel.size)return;const b=$('#b-pay');b.disabled=true;
+  const os=S.orders.filter(o=>sel.has(o.id)&&st(o)==='owed');
+  try{const rid=await upload($('#p-file').files[0]);const ref=db.collection('payouts').doc();
+    const p={date:$('#p-date').value||today(),ref:$('#p-ref').value.trim(),receiptId:rid||'',amount:os.reduce((s,o)=>s+calc(o).a,0),orderIds:os.map(o=>o.id),orderNos:os.map(o=>o.no),lines:os.map(o=>({no:o.no,name:o.name,amount:calc(o).a})),createdAt:Date.now()};
+    await ref.set(p);for(const o of os)await db.doc('orders/'+o.id).update({remitId:ref.id,remitDate:p.date});
+    $('#p-ref').value='';$('#p-file').value='';sel.clear();selInit=false;toast('Bayaran ke company direkod');openM(`<h2>Penyata untuk bos</h2><p class="mu">Salin dan hantar bersama resit transfer.</p><pre class="cp">${esc(stmt(p))}</pre><div class="row"><button class="pri" data-act="copy-raw">Salin</button><button class="ghost" data-act="close">Tutup</button></div><pre class="cp" id="cp-fb" hidden></pre>`);sheet.dataset.raw=stmt(p)}
+  catch(x){fail(x)}finally{b.disabled=false}};
+
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+  if(a==='sel'){t.checked?sel.add(id):sel.delete(id);renderPay();return}
+  if(a==='close')return closeM();
+  if(a==='filt'){filt=t.dataset.k;return renderOrders()}
+  if(a==='add-item'){D.items.push(newItem());return drawDraft()}
+  if(a==='rm-item'){D.items.splice(+t.dataset.i,1);return drawDraft()}
+  if(a==='rcpt'){e.preventDefault();return openReceipt(t.dataset.k)}
+  if(a==='inv')return showInvoice(id);
+  if(a==='old-addr'){const c=findCust(D.name,D.phone);if(c){D.address=c.address;$('#d-address').value=c.address;autoCust()}return}
+  if(a==='c-new'){const c=custs().find(x=>x.key===t.dataset.k);if(!c)return;D=blank();D.name=c.name;D.phone=c.phone;D.address=c.address;location.hash='#order-baru';if(cur==='order-baru')drawDraft();setTimeout(autoCust,50);return}
+  if(a==='paid')return paidModal(id);
+  if(a==='copy-inv'){const o=S.orders.find(x=>x.id===id);if(o)copyText(invText(o));return}
+  if(a==='copy-raw')return copyText(sheet.dataset.raw||'');
+  if(a==='edit'){const o=S.orders.find(x=>x.id===id);if(!o)return;D={...JSON.parse(JSON.stringify(o)),editId:o.id};location.hash='#order-baru';if(cur==='order-baru')drawDraft();return}
+  if(a==='del'){const o=S.orders.find(x=>x.id===id);return confirmM('Padam order?',`${esc(o?.no)} · ${esc(o?.name)} akan dipadam terus.`,'del-ok',id)}
+  if(a==='unpaid')return confirmM('Batal status bayar?','Order ini akan kembali ke "Belum bayar".','unpaid-ok',id);
+  if(a==='undo-pay')return confirmM('Batal rekod transfer?','Order dalam transfer ini akan kembali ke "Perlu bayar company".','undo-ok',id);
+  if(a==='stmt'){const p=S.payouts.find(x=>x.id===id);if(!p)return;openM(`<h2>Penyata untuk bos</h2><pre class="cp">${esc(stmt(p))}</pre><div class="row"><button class="pri" data-act="copy-raw">Salin</button><button class="ghost" data-act="close">Tutup</button></div><pre class="cp" id="cp-fb" hidden></pre>`);sheet.dataset.raw=stmt(p);return}
+  if(a==='pr-edit'){const p=S.products.find(x=>x.id===id);if(!p)return;prEdit=id;$('#pr-name').value=p.name;$('#pr-agent').value=p.agentPrice;$('#pr-user').value=p.userPrice;$('#pr-title').textContent='Ubah produk';$('#pr-cancel').hidden=false;$('#pr-name').focus();return}
+  if(a==='pr-del')return confirmM('Padam produk?','Order lama tidak terjejas.','pr-del-ok',id);
+  if(!db)return;t.disabled=true;
+  try{
+    if(a==='paid-ok'){const f=$('#m-file');const rid=await upload(f?.files[0]);await db.doc('orders/'+id).update({paid:{date:$('#m-date').value||today(),amount:num($('#m-amt').value),receiptId:rid||''}});closeM();toast('Ditanda dah bayar')}
+    if(a==='del-ok'){await db.doc('orders/'+id).delete();closeM();toast('Order dipadam')}
+    if(a==='unpaid-ok'){const o=S.orders.find(x=>x.id===id);const{paid,...rest}=o;delete rest.id;await db.doc('orders/'+id).set(rest);closeM()}
+    if(a==='undo-ok'){const p=S.payouts.find(x=>x.id===id);for(const oid of p?.orderIds||[]){const o=S.orders.find(x=>x.id===oid);if(!o)continue;const{remitId,remitDate,...rest}=o;delete rest.id;await db.doc('orders/'+oid).set(rest)}await db.doc('payouts/'+id).delete();closeM();toast('Rekod transfer dibatalkan')}
+    if(a==='pr-del-ok'){await db.doc('products/'+id).delete();closeM();if(prEdit===id)prReset()}
+  }catch(x){fail(x)}finally{t.disabled=false}});
+
+/* ---------- Supabase data layer ---------- */
+let SB=null,UID=null;
+function makeDb(SB,uid){
+  const cache=new Map(),L=[];let loaded=false;
+  const col=c=>{if(!cache.has(c))cache.set(c,new Map());return cache.get(c)};
+  const meta={fromCache:false,hasPendingWrites:false};
+  const dsnap=(c,id)=>{const d=col(c).get(id);return{id,exists:!!d,data:()=>d,metadata:meta}};
+  const emit=c=>{for(const l of[...L])if(l.c===c)l.f()};
+  const E=x=>({code:'unavailable',message:x?.message||String(x)});
+  const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+  async function put(c,id,d){col(c).set(id,d);emit(c);const{error}=await SB.from('docs').upsert({user_id:uid,col:c,id,data:d,updated_at:new Date().toISOString()});if(error)throw E(error)}
+  const ref=(c,id)=>({id,path:c+'/'+id,
+    get:async()=>dsnap(c,id),
+    set:d=>put(c,id,JSON.parse(JSON.stringify(d))),
+    update:d=>{const o=col(c).get(id);if(!o)return Promise.reject({code:'invalid_argument'});return put(c,id,{...o,...JSON.parse(JSON.stringify(d))})},
+    delete:async()=>{col(c).delete(id);emit(c);const{error}=await SB.from('docs').delete().match({user_id:uid,col:c,id});if(error)throw E(error)},
+    onSnapshot(f){const l={c,f:()=>f(dsnap(c,id))};L.push(l);if(loaded)l.f();return()=>L.splice(L.indexOf(l),1)}});
+  const query=(c,o,n)=>({doc:id=>ref(c,id||uuid()),
+    orderBy:(f,dir='asc')=>query(c,{f,dir},n),limit:k=>query(c,o,k),
+    onSnapshot(f){const l={c,f:()=>{let ds=[...col(c).entries()].map(([id,d])=>({id,exists:true,data:()=>d,metadata:meta}));
+      if(o)ds.sort((a,b)=>{const x=a.data()[o.f],y=b.data()[o.f];if(x==null)return 1;if(y==null)return -1;const r=x<y?-1:x>y?1:0;return o.dir==='desc'?-r:r});
+      if(n)ds=ds.slice(0,n);f({docs:ds,size:ds.length,empty:!ds.length,metadata:meta})}};L.push(l);if(loaded)l.f();return()=>L.splice(L.indexOf(l),1)}});
+  async function load(){const all=[];for(let from=0;;from+=1000){const{data,error}=await SB.from('docs').select('col,id,data').eq('user_id',uid).range(from,from+999);if(error)throw E(error);all.push(...data);if(data.length<1000)break}
+    cache.clear();for(const r of all)col(r.col).set(r.id,r.data);loaded=true;for(const l of[...L])l.f()}
+  try{SB.channel('docs-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'user_id=eq.'+uid},p=>{const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.col)return;if(p.eventType==='DELETE')col(r.col).delete(r.id);else col(r.col).set(r.id,r.data);emit(r.col)}).subscribe()}catch(x){console.warn(x)}
+  return{db:{doc:p=>{const[c,id]=p.split('/');return ref(c,id)},collection:c=>query(c)},load}
+}
+async function openReceipt(k){if(!SB||!k)return;const w=window.open('','_blank');const{data,error}=await SB.storage.from('resit').createSignedUrl(k,600);if(error||!data){w&&w.close();return toast('Tak dapat buka resit')}if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
+
+/* ---------- login gate ---------- */
+const gate=$('#gate'),gErr=$('#g-err');
+const CFG=(()=>{let u=(window.EJEN_CONFIG||{}).url||'',k=(window.EJEN_CONFIG||{}).key||'';try{u=u||localStorage.getItem('ejen_url')||'';k=k||localStorage.getItem('ejen_key')||''}catch{}return{u:u.trim(),k:k.trim()}})();
+let gMode='';
+function gateShow(mode,sub){gMode=mode;gate.hidden=false;$('#g-setup').hidden=mode!=='setup';$('#g-login').hidden=mode!=='login';$('#g-go').hidden=false;$('#g-signup').hidden=mode!=='login';
+  $('#g-go').textContent=mode==='setup'?'Simpan & teruskan':'Log masuk';$('#g-sub').textContent=sub;gErr.textContent=''}
+$('#gate-form').addEventListener('submit',async e=>{e.preventDefault();gErr.textContent='';
+  if(gMode==='setup'){const u=$('#g-url').value.trim(),k=$('#g-key').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20)return gErr.textContent='Semak semula URL dan key.';try{localStorage.setItem('ejen_url',u);localStorage.setItem('ejen_key',k)}catch{}location.reload();return}
+  const b=$('#g-go');b.disabled=true;const{data,error}=await SB.auth.signInWithPassword({email:$('#g-mail').value.trim(),password:$('#g-pass').value});b.disabled=false;
+  if(error)return gErr.textContent=/confirm/i.test(error.message)?'E-mel belum disahkan. Semak inbox untuk link pengesahan.':'E-mel atau kata laluan salah.';start(data.user)});
+$('#g-signup').onclick=async()=>{gErr.textContent='';const email=$('#g-mail').value.trim(),password=$('#g-pass').value;if(!email||password.length<6)return gErr.textContent='Isi e-mel dan kata laluan (sekurang-kurangnya 6 aksara).';
+  const{data,error}=await SB.auth.signUp({email,password});if(error)return gErr.textContent=/registered|exists/i.test(error.message)?'E-mel ini dah berdaftar. Tekan Log masuk.':(/not allowed|disabled/i.test(error.message)?'Pendaftaran akaun baru ditutup.':'Tak dapat daftar: '+error.message);
+  if(data.session)start(data.user);else{$('#g-sub').textContent='Akaun dibuat. Semak e-mel dan tekan link pengesahan, kemudian log masuk di sini.'}};
+$('#b-out').onclick=async()=>{await SB.auth.signOut();location.reload()};
+
+function start(user){
+  if(UID)return;UID=user.id;gate.hidden=true;$('#who').hidden=false;$('#who-mail').textContent=user.email||'';
+  const m=makeDb(SB,UID);db=m.db;
+  assets={async upload(f){const ext=((f.name||'').split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'bin';const path=UID+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;const{error}=await SB.storage.from('resit').upload(path,f,{contentType:f.type||undefined});if(error)throw{code:'unavailable',message:error.message};return{id:path}}};
+  const timer=setTimeout(()=>sysMsg('Data belum dapat dicapai. Semak sambungan internet.'),10000);
+  const done=mt=>{if(!mt.fromCache)clearTimeout(timer)};
+  const err=()=>{};
+  db.doc('settings/main').onSnapshot(s=>{S.set=s.exists?s.data():{};done(s.metadata);if(D&&!D.editId&&!D.items.some(i=>i.name)&&!D.ship){D.ship=S.set.shipDef||'';D.shipCost=S.set.shipCostDef||''}setFilled=false;render()},err);
+  db.collection('products').onSnapshot(q=>{S.products=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));done(q.metadata);if(cur==='order-baru'&&!document.activeElement?.closest('#items'))drawDraft();render()},err);
+  db.collection('orders').orderBy('createdAt','desc').limit(1000).onSnapshot(q=>{S.orders=q.docs.map(d=>({...d.data(),id:d.id}));done(q.metadata);render()},err);
+  db.collection('payouts').orderBy('createdAt','desc').limit(500).onSnapshot(q=>{S.payouts=q.docs.map(d=>({...d.data(),id:d.id}));done(q.metadata);render()},err);
+  m.load().then(()=>{clearTimeout(timer);sysMsg('');render()}).catch(x=>{clearTimeout(timer);console.error(x);sysMsg('Tak dapat baca data dari Supabase. Pastikan SQL setup dah dijalankan.')});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)m.load().catch(()=>{})});
+}
+
+/* ---------- boot ---------- */
+go();
+(async()=>{
+  if(!window.supabase){gateShow('none','Fail supabase.js tidak dimuatkan.');$('#g-go').hidden=true;return}
+  if(!CFG.u||!CFG.k){gateShow('setup','Sambungkan app ini ke projek Supabase kau. Langkah ini sekali sahaja bagi setiap peranti.');return}
+  try{SB=window.supabase.createClient(CFG.u,CFG.k,{auth:{persistSession:true,autoRefreshToken:true}})}catch(x){try{localStorage.removeItem('ejen_url');localStorage.removeItem('ejen_key')}catch{}gateShow('setup','URL atau key tidak sah. Masukkan semula.');return}
+  const{data}=await SB.auth.getSession();
+  if(data?.session)start(data.session.user);else gateShow('login','Log masuk untuk lihat order dan commission kau.');
+  SB.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_IN'&&ses)start(ses.user)});
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

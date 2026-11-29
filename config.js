@@ -1,0 +1,6 @@
+// Isi URL dan anon key projek Supabase di sini supaya semua peranti terus bersambung.
+// Jika dibiarkan kosong, app akan minta URL dan key kali pertama dibuka.
+window.EJEN_CONFIG = {
+  url: "",
+  key: ""
+};
