@@ -2,5 +2,5 @@
 // Jika dibiarkan kosong, app akan minta URL dan key kali pertama dibuka.
 window.EJEN_CONFIG = {
   url: "https://uajzlhhmqtiigowkduyi.supabase.co",
-  key: ""
+  key: "sb_publishable_uFZAkA2WsN9miWMYm6gLMg_ERRyPJZg"
 };
